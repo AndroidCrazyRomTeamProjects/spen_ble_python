@@ -4,8 +4,6 @@ from bleak import BleakClient, BleakScanner, BleakError
 from .spen_uuids import SpenUUID
 from .crown_handler import CrownHandler
 
-SAMSUNG_MANUFACTURER_ID = 0x0075  # 117
-
 class SpenClient:
     def __init__(self, enable_powerpoint: bool = False):
         self.client = None

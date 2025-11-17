@@ -1,0 +1,23 @@
+# Byte-compiled / optimized / cache
+__pycache__/
+*.py[cod]
+*.pyo
+*$py.class
+
+# Test / coverage / caches
+.pytest_cache/
+.coverage
+.coverage.*
+.cache
+.hypothesis/
+.mypy_cache/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
