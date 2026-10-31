@@ -9,7 +9,11 @@ class SpenClient:
         self.client = None
         self.handler = CrownHandler(enable_powerpoint=enable_powerpoint)
 
-    async def scan(self):
+    async def scan(
+        self,
+        include_oemdata: bool = False,
+        include_type_uuid: bool = False,
+    ):
         print("Scanning for BLE devices... (put S Pen inside the phone or press the S Pen button)")
         devices = await BleakScanner.discover(return_adv=True)
         for addr, (device, adv) in devices.items():
@@ -18,7 +22,17 @@ class SpenClient:
                 tag = "🖋️ S PEN BLE DEVICE |"
             else:
                 tag = ""
-            print(f"{tag} {name} | {device.address}")
+            output = f"{tag} {name} | {device.address}"
+            if include_type_uuid:
+                type_uuids = ", ".join(sorted(adv.service_uuids or ()))
+                output += f" | type_uuid={type_uuids or 'none'}"
+            if include_oemdata:
+                manufacturer_data = ", ".join(
+                    f"0x{company_id:04X}={payload.hex(' ')}"
+                    for company_id, payload in sorted(adv.manufacturer_data.items())
+                )
+                output += f" | manufacturer_data={manufacturer_data or 'none'}"
+            print(output)
 
     async def connect(self, address: str, enable_remote: bool = True):
         self.client = BleakClient(address)

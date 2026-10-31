@@ -4,12 +4,16 @@ from .spen_ble.spen_client import SpenClient
 
 async def main():
     if len(sys.argv) == 1:
-        print("Usage:\n  python -m spen_ble.main scan\n  python -m spen_ble.main connect <MAC> [notify] [--ppt]")
+        print("Usage:\n  python -m spen_ble.main scan [--oemdata] [--typeuuid]\n  python -m spen_ble.main connect <MAC> [notify] [--ppt]")
         return
     cmd = sys.argv[1]
     if cmd == "scan":
         client = SpenClient()
-        await client.scan()
+        scan_options = sys.argv[2:]
+        await client.scan(
+            include_oemdata="--oemdata" in scan_options,
+            include_type_uuid="--typeuuid" in scan_options,
+        )
     elif cmd == "connect" and len(sys.argv) >= 3:
         mac = sys.argv[2]
         enable_ppt = "--ppt" in sys.argv
